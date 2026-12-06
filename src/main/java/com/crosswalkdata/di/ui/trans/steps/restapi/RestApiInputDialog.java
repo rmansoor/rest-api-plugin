@@ -86,6 +86,7 @@ public class RestApiInputDialog extends BaseStepDialog implements StepDialogInte
     wCancel = new Button( shell, SWT.PUSH );
     wCancel.setText( msg( "System.Button.Cancel" ) );
     setButtonPositions( new Button[] { wOK, wCancel }, margin, null );
+    org.eclipse.swt.widgets.Control wLicense = com.crosswalkdata.di.trans.steps.restapi.LicenseBanner.above( shell, wOK, margin );
 
     CTabFolder tabs = new CTabFolder( shell, SWT.BORDER );
     props.setLook( tabs, PropsUI_WIDGET_STYLE_TAB );
@@ -93,7 +94,7 @@ public class RestApiInputDialog extends BaseStepDialog implements StepDialogInte
     fdTabs.left = new FormAttachment( 0, 0 );
     fdTabs.top = new FormAttachment( wStepname, margin * 2 );
     fdTabs.right = new FormAttachment( 100, 0 );
-    fdTabs.bottom = new FormAttachment( wOK, -margin * 2 );
+    fdTabs.bottom = new FormAttachment( wLicense, -margin * 2 );
     tabs.setLayoutData( fdTabs );
 
     // General
