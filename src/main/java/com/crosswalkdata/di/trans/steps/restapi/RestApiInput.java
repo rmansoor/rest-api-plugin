@@ -19,6 +19,9 @@ import java.io.IOException;
 /** Calls a REST API page by page and emits one row per record. */
 public class RestApiInput extends BaseStep implements StepInterface {
 
+  /** The license allowance for this execution (CWDI-162). */
+  private PreviewCap previewCap = PreviewCap.NONE;
+
   private RestApiInputMeta meta;
   private RestApiInputData data;
 
@@ -32,7 +35,7 @@ public class RestApiInput extends BaseStep implements StepInterface {
     data = (RestApiInputData) sdi;
     // License gate first: no connection, request or other side effect happens before it allows the run.
     try {
-      PluginLicense.require( getStepname() );
+      previewCap = PreviewCap.start( this );
     } catch ( org.pentaho.di.core.exception.KettleException denied ) {
       logError( denied.getMessage() );
       setErrors( 1 );
@@ -51,6 +54,10 @@ public class RestApiInput extends BaseStep implements StepInterface {
 
   @Override
   public boolean processRow( StepMetaInterface smi, StepDataInterface sdi ) throws KettleException {
+    if ( previewCap.reached() ) {
+      setOutputDone(); // an input step: no more API calls once the capped preview has its rows
+      return false;
+    }
     if ( first ) {
       first = false;
       data.outputRowMeta = new RowMeta();
@@ -134,5 +141,14 @@ public class RestApiInput extends BaseStep implements StepInterface {
     }
     String value = JsonPaths.text( node );
     return value == null ? null : target.convertData( text, value );
+  }
+
+  /** Not-licensed preview (CWDI-162): at most PluginLicense.PREVIEW_ROWS rows leave this step. */
+  @Override
+  public void putRow( org.pentaho.di.core.row.RowMetaInterface rowMeta, Object[] row )
+    throws org.pentaho.di.core.exception.KettleStepException {
+    if ( previewCap.admit() ) {
+      super.putRow( rowMeta, row );
+    }
   }
 }
