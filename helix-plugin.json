@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "rest-api-plugin",
+  "name": "REST API input",
+  "version": "0.0.0",
+  "vendor": "Helix",
+  "description": "REST API Input step: reads JSON REST APIs with pagination, OAuth2 client credentials, API keys and retries.",
+  "kind": "pdi",
+  "license": "plugin.rest-api",
+  "requires": {
+    "kettle": [
+      "9.4",
+      "10.1",
+      "11.1"
+    ],
+    "java": 11
+  },
+  "provides": {
+    "steps": [
+      "RestApiInput"
+    ]
+  }
+}

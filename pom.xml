@@ -6,7 +6,7 @@
 
   <groupId>com.crosswalkdata.pdi</groupId>
   <artifactId>rest-api-plugin</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>0.1.0-SNAPSHOT</version>
   <name>REST API Input plugin for PDI</name>
   <description>REST API Input step for Pentaho Data Integration: pagination (page, offset, cursor, next URL, Link header), OAuth2 client credentials, API keys, retries with backoff, and JSON field mapping.</description>
 
@@ -33,12 +33,58 @@
       <artifactId>kettle-core</artifactId>
       <version>${pdi.version}</version>
       <scope>provided</scope>
+      <exclusions>
+        <exclusion><groupId>com.enterprisedt</groupId><artifactId>edtftpj</artifactId></exclusion>
+        <exclusion><groupId>eigenbase</groupId><artifactId>eigenbase-properties</artifactId></exclusion>
+        <exclusion><groupId>eigenbase</groupId><artifactId>eigenbase-resgen</artifactId></exclusion>
+        <exclusion><groupId>eigenbase</groupId><artifactId>eigenbase-xom</artifactId></exclusion>
+        <exclusion><groupId>feed4j</groupId><artifactId>feed4j</artifactId></exclusion>
+        <exclusion><groupId>ftp4che</groupId><artifactId>ftp4che</artifactId></exclusion>
+        <exclusion><groupId>infobright</groupId><artifactId>infobright-core</artifactId></exclusion>
+        <exclusion><groupId>javacup</groupId><artifactId>javacup</artifactId></exclusion>
+        <exclusion><groupId>javadbf</groupId><artifactId>javadbf</artifactId></exclusion>
+        <exclusion><groupId>jexcelapi</groupId><artifactId>jxl</artifactId></exclusion>
+        <exclusion><groupId>jsonpath</groupId><artifactId>jsonpath</artifactId></exclusion>
+        <exclusion><groupId>jug-lgpl</groupId><artifactId>jug-lgpl</artifactId></exclusion>
+        <exclusion><groupId>ldapjdk</groupId><artifactId>ldapjdk</artifactId></exclusion>
+        <exclusion><groupId>monetdb</groupId><artifactId>monetdb-jdbc</artifactId></exclusion>
+        <exclusion><groupId>net.sf.saxon</groupId><artifactId>saxon-dom</artifactId></exclusion>
+        <exclusion><groupId>net.sf.saxon</groupId><artifactId>saxon</artifactId></exclusion>
+        <exclusion><groupId>org.olap4j</groupId><artifactId>olap4j-xmla</artifactId></exclusion>
+        <exclusion><groupId>org.snmp4j</groupId><artifactId>snmp4j</artifactId></exclusion>
+        <exclusion><groupId>org.syslog4j</groupId><artifactId>syslog4j</artifactId></exclusion>
+        <exclusion><groupId>pentaho</groupId><artifactId>simple-jndi</artifactId></exclusion>
+        <exclusion><groupId>trilead-ssh2</groupId><artifactId>trilead-ssh2</artifactId></exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>pentaho-kettle</groupId>
       <artifactId>kettle-engine</artifactId>
       <version>${pdi.version}</version>
       <scope>provided</scope>
+      <exclusions>
+        <exclusion><groupId>com.enterprisedt</groupId><artifactId>edtftpj</artifactId></exclusion>
+        <exclusion><groupId>eigenbase</groupId><artifactId>eigenbase-properties</artifactId></exclusion>
+        <exclusion><groupId>eigenbase</groupId><artifactId>eigenbase-resgen</artifactId></exclusion>
+        <exclusion><groupId>eigenbase</groupId><artifactId>eigenbase-xom</artifactId></exclusion>
+        <exclusion><groupId>feed4j</groupId><artifactId>feed4j</artifactId></exclusion>
+        <exclusion><groupId>ftp4che</groupId><artifactId>ftp4che</artifactId></exclusion>
+        <exclusion><groupId>infobright</groupId><artifactId>infobright-core</artifactId></exclusion>
+        <exclusion><groupId>javacup</groupId><artifactId>javacup</artifactId></exclusion>
+        <exclusion><groupId>javadbf</groupId><artifactId>javadbf</artifactId></exclusion>
+        <exclusion><groupId>jexcelapi</groupId><artifactId>jxl</artifactId></exclusion>
+        <exclusion><groupId>jsonpath</groupId><artifactId>jsonpath</artifactId></exclusion>
+        <exclusion><groupId>jug-lgpl</groupId><artifactId>jug-lgpl</artifactId></exclusion>
+        <exclusion><groupId>ldapjdk</groupId><artifactId>ldapjdk</artifactId></exclusion>
+        <exclusion><groupId>monetdb</groupId><artifactId>monetdb-jdbc</artifactId></exclusion>
+        <exclusion><groupId>net.sf.saxon</groupId><artifactId>saxon-dom</artifactId></exclusion>
+        <exclusion><groupId>net.sf.saxon</groupId><artifactId>saxon</artifactId></exclusion>
+        <exclusion><groupId>org.olap4j</groupId><artifactId>olap4j-xmla</artifactId></exclusion>
+        <exclusion><groupId>org.snmp4j</groupId><artifactId>snmp4j</artifactId></exclusion>
+        <exclusion><groupId>org.syslog4j</groupId><artifactId>syslog4j</artifactId></exclusion>
+        <exclusion><groupId>pentaho</groupId><artifactId>simple-jndi</artifactId></exclusion>
+        <exclusion><groupId>trilead-ssh2</groupId><artifactId>trilead-ssh2</artifactId></exclusion>
+      </exclusions>
     </dependency>
     <!-- provided: every supported PDI ships Jackson in lib/ (2.9 in PDI 9.4, 2.18 later); compiled against the oldest -->
     <dependency>
@@ -108,6 +154,28 @@
             </configuration>
           </execution>
         </executions>
+      </plugin>
+      <!-- CWDI-359: software bill of materials for the plugin package (target/bom.json); only what ships in lib/ -->
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>2.9.1</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>makeBom</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <outputFormat>json</outputFormat>
+          <outputName>bom</outputName>
+          <includeProvidedScope>false</includeProvidedScope>
+          <includeTestScope>false</includeTestScope>
+          <includeSystemScope>false</includeSystemScope>
+          <outputReactorProjects>false</outputReactorProjects>
+        </configuration>
       </plugin>
     </plugins>
   </build>

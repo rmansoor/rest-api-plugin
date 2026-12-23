@@ -62,3 +62,11 @@ also be started on its own for manual testing: `java -cp target/test-classes com
 ## Not yet supported
 
 Driving requests from incoming rows (one call per input row), XML responses, OAuth2 authorization-code flows.
+
+## Plugin package (.hpk)
+
+CI also builds `rest-api-plugin-<version>.hpk`, the package the Helix Plugin Manager installs (`pdi-plugins install`, Tray,
+the Helix server). Its manifest is [helix-plugin.json](helix-plugin.json); the build writes the version into it. The
+`kettle-lines` job checks that the plugin compiles to the same classes against every Kettle line the manifest names
+(9.4, 10.1, 11.1), so one package serves them all. The package is kept with the build artifacts only; it is not
+published or signed yet.
